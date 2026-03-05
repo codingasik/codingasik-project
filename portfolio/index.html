@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Portfolio</title>
+
+  <!--
+    FAVICON: ikon kecil di tab browser.
+  -->
+  <link rel="icon" href="icon.ico" type="image/x-icon" />
+
+  <!--
+    GOOGLE FONTS: 2 font berbeda untuk hierarki visual.
+    - "Lora"    = serif (berkarakter) → untuk heading
+    - "DM Sans" = sans-serif (bersih) → untuk teks biasa
+    Kombinasi serif + sans-serif adalah trik desain yang umum.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!--
+    FONT AWESOME: library ikon gratis via CDN.
+    Cara pakai: <i class="fa-brands fa-instagram"></i>
+    "fa-brands" = logo brand/platform
+    "fa-solid"  = ikon padat/solid
+  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- File CSS kita sendiri, selalu taruh paling bawah -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===========================================================
+    NAVBAR — navigasi tetap di atas (position: fixed)
+
+    <nav> adalah elemen semantik HTML untuk navigasi.
+    Struktur: nav > .nav-inner > logo + menu + tombol hamburger
+    "Semantik" artinya nama elemennya mencerminkan fungsinya,
+    bukan sekadar <div> generik. Ini penting untuk aksesibilitas
+    dan SEO.
+  =========================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo: klik untuk kembali ke bagian paling atas (#hero) -->
+      <a href="#hero" class="nav-logo">
+        Portfolio<span class="logo-dot">.</span>
+      </a>
+
+      <!-- Menu desktop: <ul> list item berisi anchor link -->
+      <ul class="nav-menu">
+        <li><a href="#about"    class="nav-link">About</a></li>
+        <li><a href="#skills"   class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#gallery"  class="nav-link">Gallery</a></li>
+        <li><a href="#contact"  class="nav-link">Contact</a></li>
+      </ul>
+
+      <!--
+        Tombol hamburger — hanya muncul di mobile (diatur CSS).
+        Tiga <span class="bar"> = tiga garis horizontal.
+        JS akan toggle class "is-open" saat diklik.
+        aria-label = teks alternatif untuk screen reader (aksesibilitas).
+      -->
+      <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!--
+    MOBILE MENU — panel yang drop dari atas saat hamburger diklik.
+    Dipisah dari navbar agar bisa dianimasikan sendiri.
+    Default: opacity 0 + geser ke atas (tersembunyi).
+    JS tambahkan class "is-open" untuk menampilkannya.
+  -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about"    class="mobile-link">About</a></li>
+      <li><a href="#skills"   class="mobile-link">Skills</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#gallery"  class="mobile-link">Gallery</a></li>
+      <li><a href="#contact"  class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ===========================================================
+    HERO — bagian pertama yang dilihat pengunjung.
+
+    Layout: teks kiri + gambar kanan (grid 2 kolom di desktop).
+    Di mobile: otomatis 1 kolom via @media query di CSS.
+  =========================================================== -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+
+      <!-- Kolom kiri: teks -->
+      <div class="hero-text">
+        <!--
+          .eyebrow = label kecil di atas judul.
+          Pola ini sering disebut "eyebrow text" dalam desain.
+          Berguna untuk konteks sebelum judul besar.
+        -->
+        <span class="eyebrow">Web Programming · Pemula Friendly</span>
+
+        <!--
+          <em> di dalam <h1> = italic dengan makna "penekanan".
+          Di CSS kita style <em> dengan font Lora italic.
+          Hasilnya: baris pertama tegak, baris kedua miring — kontras menarik.
+        -->
+        <h1 class="hero-title">
+          Saya Bagas<br />
+          <em>Web Developer</em>
+        </h1>
+
+        <p class="hero-desc">
+          Saya membangun website yang bersih, cepat, dan mudah digunakan. Dari halaman sederhana sampai aplikasi web — siap membantu mewujudkan ide kamu jadi kenyataan.
+        </p>
+
+        <!-- CTA = Call to Action: tombol-tombol ajakan -->
+        <div class="hero-cta">
+          <a href="#projects"   class="btn btn-primary">Lihat Portfolio</a>
+          <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <!-- Kolom kanan: gambar -->
+      <div class="hero-image">
+        <img src="https://picsum.photos/520/420?grayscale" alt="Ilustrasi belajar web" />
+      </div>
+
+    </div>
+
+    <!--
+      Scroll hint: dekorasi kecil di pojok kiri bawah hero.
+      Menunjukkan ke pengunjung bahwa ada konten di bawah.
+      position: absolute relatif terhadap .hero (position: relative).
+    -->
+    <div class="scroll-hint">
+      <span class="scroll-line"></span>
+      <span class="scroll-label">scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    ABOUT SECTION
+  =========================================================== -->
+  <section id="about" class="about section-pad">
+    <div class="container about-grid">
+
+      <!-- Gambar kiri dengan badge angka menumpuk di pojok -->
+      <div class="about-img-wrap">
+        <img src="https://picsum.photos/480/380?grayscale&2" alt="Tentang saya" />
+        <!--
+          .img-badge = kotak kecil yang "menumpuk" di atas gambar.
+          Teknik: .about-img-wrap punya position: relative,
+          lalu .img-badge punya position: absolute.
+          Elemen absolute diposisikan relatif terhadap parent relative-nya.
+        -->
+        <div class="img-badge">
+          <span class="img-badge-num">01</span>
+          <span class="img-badge-text">About</span>
+        </div>
+      </div>
+
+      <!-- Teks kanan -->
+      <div class="about-body">
+        <span class="section-eyebrow">Tentang saya</span>
+        <h2>Siapa<em> saya?</em></h2>
+        <p>
+          Saya seorang web developer yang senang membangun sesuatu dari nol. Mulai dari desain yang rapi sampai kode yang terstruktur — saya percaya bahwa website yang baik harus terlihat bagus sekaligus nyaman digunakan.
+        </p>
+        <!--
+          .check-list = ul dengan bullet custom "✓" lewat CSS ::before.
+          ::before adalah pseudo-element: elemen "palsu" yang dibuat
+          lewat CSS tanpa menambah HTML baru.
+        -->
+        <ul class="check-list">
+          <li>Menulis kode yang bersih dan mudah dipahami</li>
+          <li>Fokus pada pengalaman pengguna (UX)</li>
+          <li>Terbuka untuk kolaborasi dan proyek baru</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    SKILLS SECTION
+  =========================================================== -->
+  <section id="skills" class="skills section-pad">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-eyebrow">Keahlian</span>
+        <h2>Yang <em>Saya Kuasai</em></h2>
+        <p>Teknologi yang saya gunakan sehari-hari dalam membangun website</p>
+      </div>
+
+      <div class="skill-grid">
+
+        <!-- Setiap .skill-card punya: ikon, judul, deskripsi, progress bar -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">
+            <i class="fa-brands fa-html5"></i>
+          </div>
+          <h3>HTML</h3>
+          <p>Fondasi dari setiap halaman web. Saya menulis HTML yang semantik, terstruktur, dan ramah mesin pencari.</p>
+          <!--
+            PROGRESS BAR:
+            .progress-bar  = wadah (background abu)
+            .progress-fill = isian berwarna
+
+            --progress adalah CSS custom property inline.
+            CSS membacanya via var(--progress).
+            Ini lebih bersih daripada menulis width="90%" langsung.
+          -->
+          <div class="progress-bar">
+            <div class="progress-fill" style="--progress: 90%"></div>
+          </div>
+          <span class="progress-label">Proficiency · 90%</span>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">
+            <i class="fa-brands fa-css3-alt"></i>
+          </div>
+          <h3>CSS</h3>
+          <p>Dari layout responsif hingga animasi halus. Saya memastikan tampilan konsisten di semua ukuran layar.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--progress: 85%"></div>
+          </div>
+          <span class="progress-label">Proficiency · 85%</span>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">
+            <i class="fa-brands fa-js"></i>
+          </div>
+          <h3>JavaScript</h3>
+          <p>Menambahkan interaksi dan logika ke dalam website. Mulai dari fitur sederhana hingga aplikasi web dinamis.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--progress: 75%"></div>
+          </div>
+          <span class="progress-label">Proficiency · 75%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    PROJECTS SECTION — section baru (tidak ada di versi asli)
+    Menampilkan hasil karya / project latihan
+  =========================================================== -->
+  <section id="projects" class="projects section-pad">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-eyebrow">Portfolio</span>
+        <h2>Project <em>Terbaru</em></h2>
+        <p>Beberapa karya yang pernah saya kerjakan</p>
+      </div>
+
+      <div class="project-grid">
+
+        <!--
+          .project-card berisi:
+          1. .project-img = gambar + overlay link (muncul saat hover via CSS)
+          2. .project-info = tag topik, judul, deskripsi
+        -->
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?grayscale&3" alt="Project HTML" />
+            <!--
+              .project-overlay = layer gelap di atas gambar.
+              opacity: 0 → 1 saat hover (.project-card:hover .project-overlay).
+              Teknik: opacity + pointer-events untuk show/hide yang smooth.
+            -->
+            <div class="project-overlay">
+              <a href="#" class="project-btn">
+                Lihat Project <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-tag">HTML · CSS</span>
+            <h3>Landing Page Produk</h3>
+            <p>Halaman pemasaran untuk produk lokal — responsif, cepat, dan dioptimasi untuk konversi.</p>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?grayscale&4" alt="Project CSS" />
+            <div class="project-overlay">
+              <a href="#" class="project-btn">
+                Lihat Project <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-tag">CSS · JavaScript</span>
+            <h3>Dashboard Admin</h3>
+            <p>Antarmuka admin dengan tabel data, grafik sederhana, dan tampilan yang bersih.</p>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?grayscale&5" alt="Project JS" />
+            <div class="project-overlay">
+              <a href="#" class="project-btn">
+                Lihat Project <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-tag">JavaScript</span>
+            <h3>Aplikasi Pencatat Tugas</h3>
+            <p>Web app sederhana untuk mencatat dan mengelola tugas harian — bisa disimpan di browser.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    GALLERY SECTION
+  =========================================================== -->
+  <section id="gallery" class="gallery section-pad">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-eyebrow">Galeri</span>
+        <h2>Tampilan <em>Karya</em></h2>
+        <p>Klik gambar untuk melihat lebih besar</p>
+      </div>
+
+      <!--
+        .gallery-grid: CSS Grid dengan kolom variatif.
+        Gambar pertama (.gallery-img--wide) span 2 kolom di desktop.
+        Klik → panggil openModal(src) yang ada di main.js
+      -->
+      <div class="gallery-grid">
+        <img src="https://picsum.photos/800/500?grayscale&6"  alt="Gallery 1" class="gallery-img gallery-img--wide" onclick="openModal(this.src)" />
+        <img src="https://picsum.photos/400/300?grayscale&7"  alt="Gallery 2" class="gallery-img" onclick="openModal(this.src)" />
+        <img src="https://picsum.photos/400/300?grayscale&8"  alt="Gallery 3" class="gallery-img" onclick="openModal(this.src)" />
+        <img src="https://picsum.photos/400/300?grayscale&9"  alt="Gallery 4" class="gallery-img" onclick="openModal(this.src)" />
+        <img src="https://picsum.photos/400/300?grayscale&10" alt="Gallery 5" class="gallery-img" onclick="openModal(this.src)" />
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    CONTACT SECTION
+  =========================================================== -->
+  <section id="contact" class="contact section-pad">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-eyebrow">Kontak</span>
+        <h2>Mari <em>Bekerja Sama</em></h2>
+        <p>Ada project yang ingin dikerjakan? Saya terbuka untuk diskusi</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Kolom kiri: info & sosmed -->
+        <div class="contact-info">
+
+          <h3>Info Kontak</h3>
+          <ul class="contact-list">
+            <li>
+              <!-- .contact-icon = kotak ikon kecil -->
+              <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span>email@example.com</span>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
+              <span>08xxxxxxxx</span>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <span>Indonesia</span>
+            </li>
+          </ul>
+
+          <h3 class="mt-section">Follow Saya</h3>
+          <ul class="social-list">
+            <li>
+              <a href="https://instagram.com/codingasik" class="social-link">
+                <i class="fa-brands fa-instagram"></i>
+                <span>@codingasik</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youtube.com/codingasik" class="social-link">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Coding Asik</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://tiktok.com/@codingasik" class="social-link">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>@codingasik</span>
+              </a>
+            </li>
+          </ul>
+
+        </div>
+
+        <!--
+          Kolom kanan: form kontak.
+
+          <form> = elemen untuk mengumpulkan input dari pengguna.
+          id="contactForm" → dipakai JS untuk ambil elemen ini.
+
+          <label for="X"> harus cocok dengan id="X" pada input.
+          Fungsinya: klik label → input langsung fokus (UX lebih baik).
+
+          required = validasi HTML bawaan: field tidak boleh kosong.
+        -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nama</label>
+            <input type="text"  id="name"    name="name"    placeholder="Nama lengkap kamu" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email"   name="email"   placeholder="nama@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <!--
+              <textarea> = input multi-baris.
+              rows="5" = tinggi awal (5 baris).
+              resize: vertical di CSS agar hanya bisa diubah tingginya.
+            -->
+            <textarea id="message" name="message" rows="5"
+              placeholder="Ceritakan sedikit tentang project atau pertanyaan kamu..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Kirim Pesan <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <!--
+            .form-success: tersembunyi via CSS (display: none).
+            JS menambahkan class "is-visible" setelah form disubmit.
+          -->
+          <div class="form-success" id="formSuccess">
+            ✓ Pesan terkirim! Terima kasih sudah menghubungi.
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+    FOOTER
+  =========================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Portfolio<span class="logo-dot">.</span></span>
+      <p>© 2026 · <a href="https://codingasikacademy.com">codingasikacademy.com</a></p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/codingasik" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://youtube.com/codingasik"   aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://tiktok.com/@codingasik"   aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===========================================================
+    MODAL — lightbox untuk gallery
+
+    .modal-overlay = background gelap menutupi seluruh layar.
+    .modal-box     = kotak berisi gambar besar.
+    JS mengisi src gambar lalu menampilkan overlay.
+    Klik overlay atau tombol × → JS sembunyikan kembali.
+  =========================================================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="modalImg" src="" alt="Preview gambar">
+    </div>
+  </div>
+
+
+  <!-- Script selalu di bawah sebelum tag body -->
+  <script src="main.js"></script>
+
+</body>
+</html>

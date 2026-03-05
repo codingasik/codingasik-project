@@ -1,0 +1,1140 @@
+/* ================================================================
+   style.css — Mulai dari Nol · Web Portfolio
+   Tema: dark charcoal + off-white + sage green accent
+
+   URUTAN PENULISAN CSS YANG BAIK:
+   1. Variables  → nilai yang sering diulang (warna, ukuran, dll)
+   2. Reset      → samakan style bawaan antar browser
+   3. Base       → body, link, gambar
+   4. Layout     → container, section, helper class
+   5. Komponen   → navbar, hero, about, dst. (ikut urutan HTML)
+   6. Animasi    → keyframe & class helper dari JS
+   7. Responsive → @media query untuk layar lebih besar
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. CSS VARIABLES
+   Simpan semua warna dan nilai penting di sini.
+   Keuntungan: ganti warna tema cukup di satu tempat ini saja.
+   Cara pakai: var(--nama-variabel)
+---------------------------------------------------------------- */
+:root {
+  /* Warna utama halaman */
+  --color-bg:           #f4f3ef;   /* off-white hangat — latar halaman */
+  --color-surface:      #ffffff;   /* putih bersih — untuk card & form */
+  --color-dark:         #1c1c1c;   /* charcoal gelap — section kontras */
+  --color-dark-surface: #252525;   /* charcoal sedikit lebih terang */
+
+  /* Warna teks */
+  --color-text:         #1a1a1a;   /* hampir hitam, lebih lembut dari pure black */
+  --color-text-muted:   #6b7280;   /* abu-abu untuk teks sekunder */
+  --color-text-light:   #9ca3af;   /* abu lebih muda */
+  --color-border:       #e5e3dd;   /* border tipis warm */
+
+  /* Warna aksen: sage green */
+  --color-accent:       #5a7a6a;
+  --color-accent-hover: #4a6a5a;
+  --color-accent-bg:    #edf2ef;   /* sage sangat muda untuk bg pill/badge */
+
+  /* Font */
+  --font-display: 'Lora', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Sudut melengkung */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  /* Transisi default */
+  --ease: 0.25s ease;
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET
+   Hapus margin, padding, dan box-sizing bawaan browser.
+   Ini memastikan semua browser mulai dari titik yang sama.
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box; /* lebar elemen sudah termasuk padding & border */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Animasi scroll halus saat klik anchor link seperti href="#about" */
+  scroll-behavior: smooth;
+}
+
+
+/* ----------------------------------------------------------------
+   3. BASE STYLES — elemen dasar HTML
+---------------------------------------------------------------- */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  overflow-x: hidden; /* cegah scrollbar horizontal */
+}
+
+img {
+  display: block;  /* hilangkan celah bawah gambar bawaan browser */
+  max-width: 100%; /* gambar tidak melewati lebar parent-nya */
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--ease);
+}
+a:hover { color: var(--color-accent-hover); }
+
+/*
+  <em> (italic) kita style dengan font display (Lora).
+  Dipakai di dalam heading untuk efek kontras serif italic.
+*/
+em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+
+/* ----------------------------------------------------------------
+   4. LAYOUT HELPERS
+---------------------------------------------------------------- */
+
+/*
+  .container: membatasi lebar konten di tengah layar.
+  margin: 0 auto = rata tengah horizontal.
+  padding: 0 24px = jarak dari tepi kiri-kanan.
+*/
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/*
+  .section-pad: padding atas-bawah seragam semua section.
+  Ditaruh di class tersendiri agar mudah diubah sekaligus.
+*/
+.section-pad {
+  padding: 100px 0;
+}
+
+/*
+  .section-header: judul & deskripsi terpusat di atas section.
+  Pola ini dipakai berulang: skills, projects, gallery, contact.
+*/
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  /*
+    clamp(min, ideal, max) = ukuran responsif otomatis.
+    Tidak perlu @media query untuk typography!
+    Di layar kecil pakai 28px, besar pakai 44px, ideal 4vw.
+  */
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+
+.section-header p {
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
+
+/*
+  .section-eyebrow: label kecil di atas heading section.
+  Pola desain umum: "eyebrow text" → judul besar → deskripsi.
+*/
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Helper: margin-top untuk jarak antar sub-section */
+.mt-section { margin-top: 36px; }
+
+
+/* ----------------------------------------------------------------
+   BUTTON — komponen tombol yang dipakai di banyak tempat
+
+   Konvensi penamaan standar:
+   .btn         = style dasar (wajib ada)
+   .btn-primary = tombol utama, paling mencolok
+   .btn-outline = tombol dengan border saja
+   .btn-block   = tombol lebar penuh (untuk form)
+---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background var(--ease), color var(--ease),
+              border-color var(--ease), transform var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97); /* sedikit mengecil saat ditekan */
+}
+
+/* Tombol utama: background warna aksen */
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #fff;
+}
+
+/* Tombol outline: transparan + border */
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.btn-outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Tombol full-width: untuk submit form */
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+
+/* ================================================================
+   5. KOMPONEN (mengikuti urutan HTML dari atas ke bawah)
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   NAVBAR
+---------------------------------------------------------------- */
+.navbar {
+  position: fixed;   /* menempel di atas, tidak ikut scroll */
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;     /* di depan semua elemen */
+
+  /* Frosted glass: latar semi-transparan + blur */
+  background: rgba(244, 243, 239, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* prefix untuk Safari */
+
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--ease);
+}
+
+/* Class ditambahkan JS saat halaman di-scroll ke bawah */
+.navbar.is-scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.logo-dot { color: var(--color-accent); }
+
+/*
+  .nav-menu: DEFAULT disembunyikan (mobile-first).
+  Ditampilkan kembali di layar >= 768px via @media query.
+*/
+.nav-menu {
+  display: none;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--ease);
+}
+.nav-link:hover { color: var(--color-text); }
+
+/* Active link: ditambahkan JS saat section aktif */
+.nav-link.is-active { color: var(--color-accent); }
+
+/*
+  .hamburger: DEFAULT tampil di mobile.
+  Disembunyikan di layar >= 768px via @media query.
+  Pakai display: flex agar tiga .bar tersusun kolom.
+*/
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Tiga garis hamburger */
+.bar {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--ease), opacity var(--ease);
+}
+
+/* Animasi hamburger → tanda "×" saat menu terbuka */
+.hamburger.is-open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.is-open .bar:nth-child(2) { opacity: 0; }
+.hamburger.is-open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 61px; left: 0;
+  width: 100%;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 999;
+  padding: 8px 0 16px;
+
+  /* Default: tersembunyi */
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Muncul saat JS tambahkan is-open */
+.mobile-menu.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu ul { list-style: none; padding: 0 24px; }
+
+.mobile-link {
+  display: block;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+.mobile-menu li:last-child .mobile-link { border-bottom: none; }
+
+
+/* ----------------------------------------------------------------
+   HERO
+---------------------------------------------------------------- */
+.hero {
+  padding: 140px 0 100px;
+  background: var(--color-bg);
+  position: relative; /* untuk .scroll-hint yang absolute */
+}
+
+/*
+  CSS Grid 2 kolom: teks kiri (lebih lebar), gambar kanan.
+  Di mobile: 1 kolom (diatur @media bawah).
+*/
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* jarak per-elemen diatur via margin di bawah */
+}
+
+/* Label kecil di atas hero title */
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: var(--color-accent-bg);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  color: var(--color-text-muted);
+  font-size: 17px;
+  max-width: 480px;
+  margin-bottom: 36px;
+  line-height: 1.8;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Gambar hero: hover sedikit zoom */
+.hero-image img {
+  border-radius: var(--radius-xl);
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+.hero-image:hover img { transform: scale(1.02); }
+
+/* Scroll hint di pojok kiri bawah hero */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px; left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Garis vertikal animasi naik-turun */
+.scroll-line {
+  display: block;
+  width: 1px; height: 48px;
+  background: var(--color-text-muted);
+  animation: line-pulse 2s ease-in-out infinite;
+}
+
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+  50%       { opacity: 1;   transform: scaleY(1);   }
+}
+
+.scroll-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  writing-mode: vertical-lr; /* teks berdiri vertikal */
+}
+
+
+/* ----------------------------------------------------------------
+   ABOUT
+---------------------------------------------------------------- */
+.about { background: var(--color-surface); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Wrapper gambar: position relative untuk badge absolute */
+.about-img-wrap {
+  position: relative;
+}
+
+.about-img-wrap img {
+  border-radius: var(--radius-xl);
+  width: 100%;
+}
+
+/* Badge angka yang menumpuk di pojok gambar */
+.img-badge {
+  position: absolute;
+  bottom: 20px; right: 20px;
+  background: var(--color-text);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.img-badge-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.img-badge-text {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Teks about */
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+}
+
+.about-body p {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/*
+  .check-list: bullet custom "✓" lewat CSS ::before.
+  ::before = pseudo-element yang muncul sebelum konten elemen.
+  Dipakai untuk dekorasi tanpa menambah HTML baru.
+*/
+.check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.check-list li {
+  padding-left: 28px;
+  position: relative;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------------
+   SKILLS
+---------------------------------------------------------------- */
+.skills { background: var(--color-bg); }
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.skill-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+}
+
+/* Kotak ikon di dalam skill card */
+.skill-icon {
+  width: 48px; height: 48px;
+  background: var(--color-accent-bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-icon i {
+  font-size: 24px;
+  color: var(--color-accent);
+}
+
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.skill-card p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  flex: 1; /* dorong progress bar ke bawah */
+}
+
+/*
+  PROGRESS BAR:
+  Dua div bertumpuk — wadah abu + isian berwarna.
+  --progress dibaca dari style inline di HTML.
+*/
+.progress-bar {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: var(--progress); /* ambil nilai dari CSS variable inline */
+  background: var(--color-accent);
+  border-radius: 4px;
+
+  /*
+    Animasi dari 0 → nilai --progress.
+    forwards = pertahankan kondisi akhir setelah animasi selesai.
+  */
+  animation: grow-bar 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes grow-bar {
+  from { width: 0; }
+  to   { width: var(--progress); }
+}
+
+.progress-label {
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+
+/* ----------------------------------------------------------------
+   PROJECTS
+   Section gelap (charcoal) untuk kontras dengan section lain.
+---------------------------------------------------------------- */
+.projects { background: var(--color-dark); }
+
+/* Override warna teks untuk section gelap */
+.projects .section-header h2 { color: #fff; }
+.projects .section-header p  { color: rgba(255,255,255,0.5); }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--color-dark-surface);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* gambar tidak keluar dari sudut card */
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.35);
+}
+
+/* Wrapper gambar: untuk overlay hover */
+.project-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-img img {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* rasio 16:9 konsisten tanpa perlu height manual */
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.project-card:hover .project-img img {
+  transform: scale(1.05); /* zoom halus saat card di-hover */
+}
+
+/*
+  Overlay: layer gelap di atas gambar.
+  opacity: 0 → 1 saat card di-hover.
+  pointer-events: none saat tersembunyi agar tidak halangi klik.
+*/
+.project-overlay {
+  position: absolute;
+  inset: 0; /* = top:0; right:0; bottom:0; left:0 */
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.project-card:hover .project-overlay { opacity: 1; }
+
+.project-btn {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid rgba(255,255,255,0.65);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--ease);
+}
+.project-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.project-info {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tag topik (HTML / CSS / JS) di atas judul project */
+.project-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.project-info h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: #fff;
+}
+
+.project-info p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+
+/* ----------------------------------------------------------------
+   GALLERY
+---------------------------------------------------------------- */
+.gallery { background: var(--color-surface); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.gallery-img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform var(--ease), filter var(--ease);
+  object-fit: cover;
+  display: block;
+  aspect-ratio: 4/3;
+}
+
+.gallery-img:hover {
+  transform: scale(1.02);
+  filter: brightness(0.92);
+}
+
+/* Gambar lebar (span 2 kolom di desktop) */
+.gallery-img--wide {
+  aspect-ratio: 16/9; /* rasio lebih lebar */
+}
+
+
+/* ----------------------------------------------------------------
+   CONTACT
+---------------------------------------------------------------- */
+.contact { background: var(--color-bg); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* List info kontak (email, telepon, lokasi) */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+/* Kotak ikon kecil */
+.contact-icon {
+  width: 36px; height: 36px;
+  background: var(--color-accent-bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+/* List sosmed */
+.social-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  transition: color var(--ease);
+}
+
+.social-link i {
+  width: 36px; height: 36px;
+  background: var(--color-accent-bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--color-accent);
+  transition: background var(--ease), color var(--ease);
+}
+
+.social-link:hover { color: var(--color-text); }
+.social-link:hover i {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Form kontak */
+.contact-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/*
+  .form-group: pasangan label + input.
+  Pola standar di form HTML — hampir semua form pakai ini.
+*/
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Style input dan textarea sekaligus (dipisah koma) */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  outline: none; /* hapus outline bawaan, kita buat sendiri */
+  transition: border-color var(--ease);
+  resize: vertical; /* textarea hanya bisa diubah tingginya */
+}
+
+/* Border berubah warna saat input difokus */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-accent);
+}
+
+/* Notifikasi sukses: tersembunyi, muncul via JS */
+.form-success {
+  display: none;
+  padding: 14px 18px;
+  background: var(--color-accent-bg);
+  color: var(--color-accent-hover);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+/* JS menambahkan class ini setelah form submit */
+.form-success.is-visible { display: block; }
+
+
+/* ----------------------------------------------------------------
+   FOOTER
+---------------------------------------------------------------- */
+.footer {
+  background: var(--color-dark);
+  color: rgba(255,255,255,0.55);
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer a { color: rgba(255,255,255,0.55); }
+.footer a:hover { color: #fff; }
+
+.footer-socials {
+  display: flex;
+  gap: 20px;
+}
+.footer-socials a { font-size: 18px; }
+
+
+/* ----------------------------------------------------------------
+   MODAL — lightbox untuk gallery
+---------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Default tersembunyi */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* JS tambahkan is-open untuk tampilkan */
+.modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+
+  /* Animasi: modal muncul dari bawah sedikit */
+  transform: translateY(16px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.is-open .modal-box {
+  transform: translateY(0);
+}
+
+.modal-box img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
+/* Tombol × di pojok kanan atas modal */
+.modal-close {
+  position: absolute;
+  top: -14px; right: -14px;
+  width: 36px; height: 36px;
+  background: #fff;
+  color: var(--color-text);
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ease), color var(--ease);
+}
+.modal-close:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+
+/* ================================================================
+   6. ANIMASI SCROLL
+
+   Elemen dengan class .fade-in mulai tersembunyi.
+   JS menambahkan class "is-visible" saat elemen masuk layar.
+   Hasil: elemen muncul dari bawah saat di-scroll.
+================================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  /*
+    transition tanpa delay = untuk elemen yang langsung diobservasi.
+    Delay untuk stagger (bertahap) diatur via .fade-in-d1, d2, d3.
+  */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kelas delay: pakai di HTML sebagai class tambahan */
+.fade-in-d1 { transition-delay: 0.1s; }
+.fade-in-d2 { transition-delay: 0.2s; }
+.fade-in-d3 { transition-delay: 0.3s; }
+
+
+/* ================================================================
+   7. RESPONSIVE — @media query
+
+   Pendekatan "mobile-first":
+   CSS default = mobile (1 kolom, layout sederhana)
+   @media (min-width: X) = tambahkan untuk layar lebih lebar
+
+   Breakpoint umum:
+   768px  = tablet ke atas
+   1024px = laptop ke atas
+================================================================ */
+
+@media (min-width: 768px) {
+
+  /* Sembunyikan hamburger di tablet/desktop */
+  .hamburger { display: none; }
+
+  /* Navbar: tampilkan menu */
+  .nav-menu { display: flex; }
+
+  /* Hero: 2 kolom */
+  .hero-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  /* About: 2 kolom */
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Skills: 3 kolom */
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Projects: 3 kolom */
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Gallery: 3 kolom, gambar wide span 2 */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gallery-img--wide {
+    grid-column: span 2; /* gambar pertama 2x lebih lebar */
+    aspect-ratio: 16/9;
+  }
+
+  /* Contact: 2 kolom */
+  .contact-grid {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  /* Footer: row horizontal */
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .hamburger  { display: none; }
+  .nav-menu   { display: flex; }
+}
