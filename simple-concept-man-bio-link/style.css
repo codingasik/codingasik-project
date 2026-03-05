@@ -1,0 +1,695 @@
+/* ================================================================
+   style.css — Bio Link | Bagas - Coding Asik
+   
+   Urutan penulisan CSS yang baik:
+   1. Variabel (--nama)  → simpan nilai yang sering dipakai
+   2. Reset              → samakan style bawaan browser
+   3. Body               → pengaturan halaman utama
+   4. Komponen           → dari atas ke bawah sesuai HTML
+   5. Responsive         → penyesuaian untuk layar besar
+   6. Animasi            → keyframe & class helper dari JS
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. CSS VARIABLES (Variabel CSS)
+   
+   Simpan warna dan nilai yang sering diulang di satu tempat.
+   Cara pakai: var(--nama-variabel)
+   Cara ganti tema: cukup edit bagian ini saja.
+---------------------------------------------------------------- */
+:root {
+  /* Warna latar & kartu */
+  --color-bg:           #0f1117;
+  --color-card:         #171b26;
+  --color-border:       rgba(255, 255, 255, 0.07);
+
+  /* Warna teks (3 tingkat kecerahan) */
+  --color-text:         #f0f2f7;   /* teks utama */
+  --color-text-muted:   #8b93a8;   /* teks sekunder */
+  --color-text-faint:   #4f566b;   /* teks paling redup */
+
+  /* Warna aksen biru */
+  --color-accent:       #4f9eff;
+  --color-accent-light: #7cb9ff;
+  --color-accent-faint: rgba(79, 158, 255, 0.08);
+
+  /* Ukuran border-radius (sudut melengkung) */
+  --radius-card:   28px;
+  --radius-btn:    16px;
+  --radius-social: 14px;
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET
+   
+   Browser punya style bawaan yang berbeda-beda.
+   Reset ini menyamakan semuanya dari nol.
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box; /* ukuran elemen sudah termasuk padding & border */
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   3. BODY
+   
+   Flexbox dipakai untuk menaruh .wrapper tepat di tengah halaman,
+   baik secara horizontal maupun vertikal.
+---------------------------------------------------------------- */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;       /* tinggi minimal = tinggi layar penuh */
+
+  display: flex;
+  align-items: center;     /* tengah secara vertikal */
+  justify-content: center; /* tengah secara horizontal */
+
+  padding: 2rem 1rem;      /* jarak dari tepi layar */
+}
+
+
+/* ----------------------------------------------------------------
+   4. BACKGROUND BLOBS (dekorasi lingkaran blur di belakang)
+   
+   position: fixed  → menempel di layar, tidak ikut scroll
+   pointer-events: none → tidak bisa diklik, tidak menghalangi
+   z-index: 0       → taruh paling belakang
+---------------------------------------------------------------- */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(79, 158, 255, 0.15), transparent 70%);
+  top: -100px; left: -150px;
+}
+.blob-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(120, 80, 255, 0.10), transparent 70%);
+  bottom: -80px; right: -100px;
+}
+.blob-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(79, 158, 255, 0.06), transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%); /* geser tepat ke tengah */
+}
+
+
+/* ----------------------------------------------------------------
+   WRAPPER
+   
+   Membatasi lebar konten. Di mobile: maks 460px.
+   z-index: 1 agar tampil di atas .bg-blob (z-index: 0).
+---------------------------------------------------------------- */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+}
+
+
+/* ----------------------------------------------------------------
+   CARD
+   
+   Kotak utama berisi semua konten.
+   Flexbox kolom: susun section dari atas ke bawah.
+   gap: jarak otomatis antar section.
+   
+   Animasi "card-enter" berjalan sekali saat halaman pertama dibuka.
+---------------------------------------------------------------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  padding: 2.5rem 2rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  /* Animasi muncul dari bawah saat halaman dibuka */
+  animation: card-enter 0.6s ease forwards;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px); /* mulai dari 24px di bawah */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   PROFILE
+   
+   Flexbox kolom di mobile (foto di atas, teks di bawah).
+   Diubah jadi baris di desktop lewat @media query.
+---------------------------------------------------------------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+
+/* ----------------------------------------------------------------
+   AVATAR
+   
+   .avatar-wrap → position: relative, agar .status-dot bisa
+   diposisikan absolute di sudut kanan bawah foto.
+---------------------------------------------------------------- */
+.avatar-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0; /* jangan diperkecil saat ruang sempit */
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;      /* jadikan bulat */
+  object-fit: cover;       /* gambar tidak gepeng/teregang */
+  border: 2px solid var(--color-accent);
+}
+
+/* Titik hijau "online" di pojok kanan bawah foto */
+.status-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  background: #6abf7b;
+  border: 2px solid var(--color-card); /* border warna kartu agar ada jarak visual */
+  border-radius: 50%;
+}
+
+
+/* ----------------------------------------------------------------
+   PROFILE INFO (nama, job, bio)
+---------------------------------------------------------------- */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+/* Titik biru di antara nama */
+.accent {
+  color: var(--color-accent);
+}
+
+.profile-job {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.profile-bio {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 300px;
+}
+
+
+/* ----------------------------------------------------------------
+   STATS (angka statistik: tutorial, followers, dll)
+---------------------------------------------------------------- */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 0.4rem;
+  padding: 0.9rem 1.6rem;
+  background: var(--color-accent-faint);
+  border-radius: 14px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+/* Angka besar */
+.stat-number {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* Label kecil di bawah angka */
+.stat-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-top: 2px;
+}
+
+/* Garis vertikal pemisah antar stat */
+.stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ----------------------------------------------------------------
+   DIVIDER (garis pemisah dengan label di tengah)
+   
+   ::before dan ::after adalah pseudo-element:
+   elemen "palsu" yang dibuat lewat CSS, berguna untuk dekorasi
+   tanpa menambah elemen HTML.
+---------------------------------------------------------------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Garis kiri */
+.divider::before,
+/* Garis kanan */
+.divider::after {
+  content: '';     /* wajib ada agar pseudo-element muncul */
+  flex: 1;         /* ambil semua sisa ruang */
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+
+
+/* ----------------------------------------------------------------
+   LINK LIST (daftar tombol)
+---------------------------------------------------------------- */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+/* ----------------------------------------------------------------
+   BUTTON — Style dasar semua tombol
+   
+   Setiap tombol terdiri dari 3 bagian:
+   .btn-icon  → ikon SVG di kiri (lebar tetap)
+   .btn-text  → teks di tengah (flex: 1 = ambil sisa ruang)
+   .btn-arrow → tanda panah ↗ di kanan (tersembunyi, muncul saat hover)
+   
+   Nama variasi class mengikuti konvensi umum:
+   btn-primary   → aksi utama, paling mencolok
+   btn-secondary → aksi kedua, kurang mencolok
+   btn-outline   → tombol standar dengan border
+   btn-ghost     → hanya border, tanpa background
+---------------------------------------------------------------- */
+.btn {
+  /* Tampilan */
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.3rem;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 500;
+
+  /* Transisi halus saat hover */
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background 0.2s ease, border-color 0.2s ease;
+
+  /* Wajib untuk efek ripple dari JS */
+  position: relative;
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+/* Naik sedikit saat di-hover */
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Kembali ke posisi saat ditekan */
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Ikon di kiri */
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.btn-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Teks tombol: ambil semua ruang yang tersisa */
+.btn-text {
+  flex: 1;
+}
+
+/* Panah di kanan: tersembunyi, muncul saat hover */
+.btn-arrow {
+  opacity: 0;
+  font-size: 1rem;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btn:hover .btn-arrow {
+  opacity: 0.7;
+  transform: translate(0, 0);
+}
+
+
+/* -------- Variasi warna tombol -------- */
+
+/* Primary: biru penuh — paling mencolok */
+.btn-primary {
+  background: var(--color-accent);
+  color: #0a0e1a;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(79, 158, 255, 0.25);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 28px rgba(79, 158, 255, 0.4);
+}
+
+/* Secondary: gelap dengan border biru tipis */
+.btn-secondary {
+  background: linear-gradient(135deg, #1a2942, #0f1e35);
+  color: var(--color-text);
+  border: 1px solid rgba(79, 158, 255, 0.25);
+}
+.btn-secondary:hover {
+  border-color: rgba(79, 158, 255, 0.5);
+  box-shadow: 0 6px 24px rgba(79, 158, 255, 0.15);
+}
+
+/* Outline: transparan dengan border tipis */
+.btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Ghost: hanya border biru, tanpa background */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1.5px solid rgba(79, 158, 255, 0.35);
+}
+.btn-ghost:hover {
+  background: rgba(79, 158, 255, 0.06);
+  border-color: var(--color-accent);
+}
+
+/* Badge "NEW" kecil di dalam tombol */
+.badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--color-accent);
+  color: #0a0e1a;
+  padding: 0.18em 0.5em;
+  border-radius: 4px;
+  margin-left: auto; /* dorong ke kanan */
+  margin-right: 0.3rem;
+  flex-shrink: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   SOCIAL LIST (baris ikon sosial media)
+---------------------------------------------------------------- */
+.social-list {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap; /* turun ke baris baru jika tidak muat */
+}
+
+/* Tiap tombol sosmed */
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-social);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  min-width: 58px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Nama platform di bawah ikon */
+.social-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  transition: color 0.2s ease;
+}
+
+/* Hover: latar biru, ikon & teks ikut berubah warna */
+.social-btn:hover {
+  background: var(--color-accent);
+  color: #0a0e1a;
+  transform: translateY(-4px);
+}
+.social-btn:hover .social-label {
+  color: rgba(10, 14, 26, 0.65);
+}
+
+
+/* ----------------------------------------------------------------
+   FOOTER
+---------------------------------------------------------------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-link{
+  text-decoration: none;
+  color: var(--color-text-muted);
+  transition: color;
+  transition-duration: 700ms;
+  transition-timing-function: ease-in-out;
+}
+
+.footer-link:hover{
+  color: var(--color-text);
+}
+
+.footer-dot {
+  opacity: 0.4;
+}
+
+.heart {
+  color: var(--color-accent-light);
+}
+
+
+/* ================================================================
+   5. RESPONSIVE — Tampilan Desktop (layar ≥ 768px)
+   
+   @media query: blok CSS ini hanya aktif jika kondisi terpenuhi.
+   (min-width: 768px) = layar lebar minimal 768px.
+================================================================ */
+@media (min-width: 768px) {
+
+  /* Perlebar wrapper di desktop */
+  .wrapper {
+    max-width: 640px;
+  }
+
+  /* Profile: dari kolom (mobile) jadi baris (desktop) */
+  .profile {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  /* Info profil: rata kiri */
+  .profile-info {
+    align-items: flex-start;
+  }
+
+  .profile-bio {
+    max-width: 100%;
+  }
+
+  /* Avatar sedikit lebih besar di desktop */
+  .avatar-wrap {
+    width: 110px;
+    height: 110px;
+  }
+  .avatar {
+    width: 110px;
+    height: 110px;
+  }
+
+  /* Tombol sedikit lebih tinggi */
+  .btn {
+    padding: 1.1rem 1.6rem;
+  }
+}
+
+
+/* ================================================================
+   6. ANIMATION HELPERS — Class yang ditambahkan oleh JavaScript
+================================================================ */
+
+/* ----------------------------------------------------------------
+   FADE-IN STAGGER (muncul bertahap)
+   
+   Kondisi awal: semua tombol tersembunyi.
+   JS menambahkan class "is-visible" saat elemen masuk layar,
+   dan mengatur transition-delay berbeda untuk tiap tombol.
+---------------------------------------------------------------- */
+.btn,
+.social-btn {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Saat JS menambahkan class ini, tombol muncul */
+.btn.is-visible,
+.social-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  /* Gabungkan semua transition dalam satu deklarasi */
+  transition:
+    opacity    0.4s ease,
+    transform  0.4s ease,
+    background 0.2s ease,
+    color      0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* ----------------------------------------------------------------
+   RIPPLE EFFECT (efek gelombang saat tombol diklik)
+   
+   .ripple dibuat oleh JS, ditaruh di dalam .btn.
+   Karena .btn punya overflow: hidden, lingkaran tidak keluar.
+---------------------------------------------------------------- */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none; /* tidak menghalangi klik */
+  animation: ripple-expand 0.6s ease forwards;
+}
+
+@keyframes ripple-expand {
+  from {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   TOOLTIP (label saat hover sosmed)
+   
+   Dibuat oleh JS dan ditaruh langsung di <body>.
+   position: fixed + z-index tinggi agar selalu tampil di atas.
+---------------------------------------------------------------- */
+.tooltip {
+  position: fixed;
+  background: #f0f2f7;
+  color: #0f1117;
+  font-size: 0.68rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+
+  /* Kondisi awal: tersembunyi */
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* Saat JS menambahkan class ini, tooltip muncul */
+.tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagas — Coding Asik</title>
+
+  <!-- Google Fonts: ambil 2 font dari internet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Hubungkan file CSS kita -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       BACKGROUND DECORATION
+       Tiga bulatan blur dekoratif di belakang halaman
+  ====================================================== -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- =====================================================
+       WRAPPER
+       Membungkus semua konten dan menaruhnya di tengah halaman
+  ====================================================== -->
+  <div class="wrapper">
+
+    <!-- =================================================
+         CARD
+         Kotak utama yang berisi semua informasi profil
+    ================================================== -->
+    <div class="card">
+
+      <!-- ---------- PROFILE: FOTO & INFO ---------- -->
+      <div class="profile">
+
+        <!-- Foto profil dengan titik status online -->
+        <div class="avatar-wrap">
+          <img
+            class="avatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face&auto=format"
+            alt="Foto Bagas"
+          />
+          <!-- Titik hijau kecil tanda "online" -->
+          <div class="status-dot"></div>
+        </div>
+
+        <!-- Nama, pekerjaan, dan bio -->
+        <div class="profile-info">
+          <h1 class="profile-name">Bagas <span class="accent">·</span> Coding Asik</h1>
+          <p class="profile-job">Creator &amp; Web Programmer</p>
+          <p class="profile-bio">
+            Ngoding itu asik! Berbagi ilmu web programming,
+            tutorial coding, dan project seru buat semua level.
+          </p>
+
+          <!-- Tiga kotak statistik kecil -->
+          <div class="stats">
+            <div class="stat-item">
+              <span class="stat-number">80+</span>
+              <span class="stat-label">Tutorial</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">15K</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">5thn</span>
+              <span class="stat-label">Coding</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /profile -->
+
+
+      <!-- ---------- DIVIDER: GARIS PEMISAH SECTION ---------- -->
+      <div class="divider">
+        <span class="divider-label">Links</span>
+      </div>
+
+
+      <!-- ---------- NAV: DAFTAR TOMBOL LINK ---------- -->
+      <nav class="link-list">
+
+        <!-- btn-primary = tombol paling menonjol (CTA utama) -->
+        <a href="#" class="btn btn-primary">
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            </svg>
+          </span>
+          <span class="btn-text">Portfolio — Lihat Karya Saya</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <!-- btn-secondary = tombol kedua, kurang menonjol dari primary -->
+        
+        <a href="#" class="btn btn-secondary">
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </span>
+          <span class="btn-text">Blog &amp; Artikel Coding</span>
+          <!-- Badge kecil "NEW" di pojok -->
+          <span class="badge">NEW</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <!-- btn-outline = tombol standar dengan border tipis -->
+        <a href="#" class="btn btn-outline">
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </span>
+          <span class="btn-text">Open Source Projects</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <a href="#" class="btn btn-outline">
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          <span class="btn-text">Newsletter Mingguan</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <!-- btn-ghost = hanya border, tanpa background -->
+        <a href="#" class="btn btn-ghost">
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+          <span class="btn-text">Hubungi Saya</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+      </nav><!-- /link-list -->
+
+
+      <!-- ---------- DIVIDER: SOCIAL MEDIA ---------- -->
+      <div class="divider">
+        <span class="divider-label">Social Media</span>
+      </div>
+
+
+      <!-- ---------- SOCIAL MEDIA ICONS ---------- -->
+      <div class="social-list">
+
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="social-label">Instagram</span>
+        </a>
+
+        <a href="#" class="social-btn" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+          </svg>
+          <span class="social-label">TikTok</span>
+        </a>
+
+        <a href="#" class="social-btn" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span class="social-label">YouTube</span>
+        </a>
+
+        <a href="#" class="social-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span class="social-label">GitHub</span>
+        </a>
+
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span class="social-label">Facebook</span>
+        </a>
+
+      </div><!-- /social-list -->
+
+
+      <!-- ---------- FOOTER ---------- -->
+      <footer class="footer">
+        <span>© 2026 <a class="footer-link" href="https://codingasikacademy.com">Coding Asik Academy</a></span>
+        <span class="footer-dot">·</span>
+        <span>Made with <span class="heart">♥</span></span>
+      </footer>
+
+    </div><!-- /card -->
+
+  </div><!-- /wrapper -->
+
+  <!-- Hubungkan file JavaScript kita -->
+  <script src="script.js"></script>
+
+</body>
+</html>
