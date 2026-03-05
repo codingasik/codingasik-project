@@ -703,7 +703,17 @@ body {
 }
 
 .footer-dot { opacity: 0.4; }
-.footer-flower { color: var(--color-accent-light); }
+.footer-link{
+  text-decoration: none;
+  color: var(--color-text-muted);
+  transition: color;
+  transition-duration: 700ms;
+  transition-timing-function: ease-in-out;
+}
+
+.footer-link:hover{
+  color: var(--color-text);
+}
 .heart { color: var(--color-accent); }
 
 
